@@ -1,10 +1,15 @@
 /* Colors*/
 :root {
+  --error-bg: #fde8e6;
+  --error-ink: #8a1f17;
+  --info-bg: #e3f0fa;
+  --info-ink: #1c4e73;
   --ink: #12263a;
   --paper: #eef4f8;
   --card: #ffffff;
   --line: #d3dee7;
   --accent: #e07a1f;
+  
 }
 
 /* Base font and page colors
@@ -39,3 +44,17 @@ button {
 }
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 button:disabled { opacity: .5; cursor: wait; }
+
+/* Message box(error/info class) */
+#message { margin: 10px 0; padding: 10px 14px; border-radius: 10px; }
+#message.error { background: var(--error-bg); color: var(--error-ink); }
+#message.info { background: var(--info-bg); color: var(--info-ink); }
+
+
+/* List of cities*/
+.choices { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.choices button {
+  width: 100%; text-align: right; background: var(--card); color: var(--ink);
+  border: 2px solid var(--line); font-weight: 400;
+}
+.choices button:hover { border-color: var(--ink); }
