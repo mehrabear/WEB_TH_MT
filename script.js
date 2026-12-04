@@ -40,6 +40,30 @@ function loadCity(place) {
   showMessage(`پیدا شد: ${place.name}`, "info");
 }
 
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// Show the found cities buttons
+function showChoices(places) {
+  choicesBox.replaceChildren(
+    ...places.map((place) => {
+      const item = el("li");
+      const btn = el("button", "", [place.name, place.admin1, place.country].filter(Boolean).join("، "));
+      btn.type = "button";
+      btn.addEventListener("click", () => loadCity(place));
+      item.append(btn);
+      return item;
+    })
+  );
+  choicesBox.hidden = false;
+}
+
+
 // Handle the search 
 async function handleSearch(event) {
   event.preventDefault(); 
@@ -61,6 +85,7 @@ async function handleSearch(event) {
       loadCity(places[0]);
     } else {
       showMessage("چند شهر پیدا شد؛ یکی را انتخاب کنید.", "info");
+      showChoices(places);
     }
   } catch (e) {
     setBusy(false);
