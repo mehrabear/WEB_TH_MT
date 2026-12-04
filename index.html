@@ -1,33 +1,38 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>هوای شهرمن</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>هوای شهرمن</title>
+    <!-- VazirMatn font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <!-- Page header -->
-    <header class="top">
-      <h1>هوای شهر من</h1>
-    </header>
+    <main>
+        <!-- Page header -->
+        <header class="top">
+        <h1>هوای شهر من</h1>
+        </header>
 
-    <!-- Search -->
-    <form id="search-form" novalidate>
-      <input id="city" type="text" placeholder="مثلا آبدانان" autocomplete="off" aria-label="نام شهر">
-      <button id="search-btn" type="submit">جستجو</button>
-    </form>
-    <!-- error messages-->
-    <p id="message" role="status" hidden></p>
+        <!-- Search -->
+        <form id="search-form" novalidate>
+        <input id="city" type="text" placeholder="مثلا آبدانان" autocomplete="off" aria-label="نام شهر">
+        <button id="search-btn" type="submit">جستجو</button>
+        </form>
+        <!-- error messages-->
+        <p id="message" role="status" hidden></p>
 
-    <!-- List of founded cities -->
-    <ul id="choices" class="choices" hidden></ul>
+        <!-- List of founded cities -->
+        <ul id="choices" class="choices" hidden></ul>
 
-    <!-- Current weather card and the next 7 days  -->
-    <section id="weather" hidden>
-      <article id="current" class="current day"></article>
-      <div id="forecast" class="forecast"></div>
-    </section>
-  </main>
+        <!-- Current weather card and the next 7 days  -->
+        <section id="weather" hidden>
+        <article id="current" class="current day"></article>
+        <div id="forecast" class="forecast"></div>
+        </section>
+    </main>
 </body>
 </html>
