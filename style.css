@@ -1,0 +1,17 @@
+/* Colors*/
+:root {
+  --ink: #12263a;
+  --paper: #eef4f8;
+  --card: #ffffff;
+}
+
+/* Base font and page colors
+    border-box prevents sideways scrolling */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+}
