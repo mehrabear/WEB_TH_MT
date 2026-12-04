@@ -11,6 +11,8 @@ const currentBox = document.getElementById("current");
 const forecastBox = document.getElementById("forecast");
 const CACHE_MAX_AGE_MIN = 30;
 
+let unit = readStore("unit", "C");
+
 // Show a message(error/info)
 function showMessage(text, type = "info") {
   messageBox.textContent = text;
@@ -177,6 +179,12 @@ function fa(n, digits = 0) {
   return Number(n).toLocaleString("fa-IR", { maximumFractionDigits: digits });
 }
 
+// Convert Celsius
+function formatTemp(celsius, digits = 0) {
+  const value = unit === "F" ? (celsius * 9) / 5 + 32 : celsius;
+  return `${fa(value, digits)}°${unit}`;
+}
+
 // Draw the 7 small cards
 function renderForecast(daily) {
   forecastBox.replaceChildren(
@@ -187,7 +195,7 @@ function renderForecast(daily) {
       card.append(
         el("div", "name", name),
         el("div", "icon", w.icon),
-        el("div", "", `${fa(daily.temperature_2m_max[i])}° / ${fa(daily.temperature_2m_min[i])}°`),
+        el("div", "", `${formatTemp(daily.temperature_2m_max[i])} / ${formatTemp(daily.temperature_2m_min[i])}`),
         el("div", "rain", `بارش: ${fa(daily.precipitation_probability_max[i])}٪`)
       );
       return card;
@@ -207,13 +215,13 @@ function render() {
 
   const details = el("div", "details");
   details.append(
-    el("span", "", `دمای احساسی: ${fa(cur.apparent_temperature, 1)}${units.temperature_2m}`),
+    el("span", "", `دمای احساسی: ${formatTemp(cur.apparent_temperature, 1)}`),
     el("span", "", `رطوبت: ${fa(cur.relative_humidity_2m)}${units.relative_humidity_2m}`),
     el("span", "", `باد: ${fa(cur.wind_speed_10m, 1)} ${units.wind_speed_10m}`)
   );
   currentBox.replaceChildren(
     el("h2", "", [place.name, place.country].filter(Boolean).join("، ")),
-    el("div", "temp", `${fa(cur.temperature_2m, 1)}${units.temperature_2m}`),
+    el("div", "temp", formatTemp(cur.temperature_2m, 1)),
     el("div", "desc", weather.text),
     el("div", "icon", weather.icon),
     details
