@@ -109,3 +109,5 @@ button:disabled { opacity: .5; cursor: wait; }
   .current { grid-template-columns: 1fr; }
   .current .icon { grid-row: auto; grid-column: auto; }
 }
+
+.current .note { grid-column: 1 / -1; font-size: .9rem; opacity: .85; }

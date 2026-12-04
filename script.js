@@ -9,6 +9,7 @@ const choicesBox = document.getElementById("choices");
 const weatherBox = document.getElementById("weather");
 const currentBox = document.getElementById("current");
 const forecastBox = document.getElementById("forecast");
+const CACHE_MAX_AGE_MIN = 30;
 
 // Show a message(error/info)
 function showMessage(text, type = "info") {
@@ -45,9 +46,20 @@ async function loadCity(place) {
   setBusy(true);
   clearMessage();
   choicesBox.hidden = true;
+  const key = cacheKey(place);
+  const cached = readStore(key, null);
+  const ageMin = cached ? (Date.now() - cached.savedAt) / 60000 : Infinity;
+
   try {
-    const data = await fetchForecast(place);
-    shown = { place, data };
+    if (cached && ageMin < CACHE_MAX_AGE_MIN) {
+      const mins = Math.floor(ageMin);
+      const when = mins < 1 ? "کمتر از یک دقیقه" : `${fa(mins)} دقیقه`;
+      shown = { place, data: cached.data, note: `این داده از حافظه موقت آمده و ${when} پیش گرفته شده است.` };
+    } else {
+      const data = await fetchForecast(place);
+      writeStore(key, { savedAt: Date.now(), data });
+      shown = { place, data, note: "" };
+    }
     render();
   } catch (e) {
     showMessage("دریافت وضعیت هوا ممکن نشد. اینترنت خود را بررسی کنید.", "error");
@@ -195,6 +207,31 @@ function render() {
     el("div", "icon", weather.icon),
     details
   );
+  if (shown.note) currentBox.append(el("div", "note", shown.note));
   renderForecast(data.daily);
   weatherBox.hidden = false;
+}
+
+// Read a json value from local storage
+function readStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch (e) {
+    return fallback;
+  }
+}
+
+// Write to localStorage 
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    
+  }
+}
+
+// Build cache key
+function cacheKey(place) {
+  return `wx:${Number(place.latitude).toFixed(2)},${Number(place.longitude).toFixed(2)}`;
 }
