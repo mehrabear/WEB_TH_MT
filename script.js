@@ -61,8 +61,19 @@ async function loadCity(place) {
       shown = { place, data, note: "" };
     }
     render();
-  } catch (e) {
-    showMessage("دریافت وضعیت هوا ممکن نشد. اینترنت خود را بررسی کنید.", "error");
+    } catch (e) {
+    if (cached) {
+      shown = {
+        place,
+        data: cached.data,
+        note: `داده ی قدیمی: ${fa(Math.floor(ageMin))} دقیقه پیش گرفته شده است.`,
+        stale: true,
+      };
+      render();
+      showMessage("اتصال به سرویس ممکن نشد؛ داده ی قدیمی نمایش داده شد.", "error");
+    } else {
+      showMessage("دریافت وضعیت هوا ممکن نشد. اینترنت خود را بررسی کنید.", "error");
+    }
   } finally {
     setBusy(false);
   }
@@ -207,7 +218,7 @@ function render() {
     el("div", "icon", weather.icon),
     details
   );
-  if (shown.note) currentBox.append(el("div", "note", shown.note));
+  if (shown.note) currentBox.append(el("div", shown.stale ? "note stale" : "note", shown.note));
   renderForecast(data.daily);
   weatherBox.hidden = false;
 }

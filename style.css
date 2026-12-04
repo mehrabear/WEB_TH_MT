@@ -111,3 +111,5 @@ button:disabled { opacity: .5; cursor: wait; }
 }
 
 .current .note { grid-column: 1 / -1; font-size: .9rem; opacity: .85; }
+
+.current .note.stale { font-weight: 600; opacity: 1; }
