@@ -58,3 +58,23 @@ button:disabled { opacity: .5; cursor: wait; }
   border: 2px solid var(--line); font-weight: 400;
 }
 .choices button:hover { border-color: var(--ink); }
+
+
+/* Big card for the current weather */
+.current {
+  margin-top: 16px; padding: 28px 24px; border-radius: 20px;
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center;
+}
+
+/* City name and weather description */
+.current h2 { margin: 0; font-size: 1.5rem; }
+.current .desc { font-size: 1.15rem; }
+
+/* Large weather icon on the side of the card */
+.current .icon { grid-row: 1 / span 3; grid-column: 2; font-size: 5rem; line-height: 1; }
+
+/* Big current temperature */
+.current .temp { font-size: 3.4rem; font-weight: 800; line-height: 1.2; }
+
+/* feels-like, humidity, wind */
+.current .details { display: flex; flex-wrap: wrap; gap: 6px 22px; }

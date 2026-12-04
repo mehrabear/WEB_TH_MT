@@ -6,6 +6,8 @@ const input = document.getElementById("city");
 const searchBtn = document.getElementById("search-btn");
 const messageBox = document.getElementById("message");
 const choicesBox = document.getElementById("choices");
+const weatherBox = document.getElementById("weather");
+const currentBox = document.getElementById("current");
 
 // Show a message(error/info)
 function showMessage(text, type = "info") {
@@ -44,7 +46,8 @@ async function loadCity(place) {
   choicesBox.hidden = true;
   try {
     const data = await fetchForecast(place);
-    showMessage(`${place.name}: ${data.current.temperature_2m}`, "info");
+    shown = { place, data };
+    render();
   } catch (e) {
     showMessage("دریافت وضعیت هوا ممکن نشد. اینترنت خود را بررسی کنید.", "error");
   } finally {
@@ -139,4 +142,39 @@ async function fetchForecast(place) {
   const response = await fetch(url);
   if (!response.ok) throw new Error("forecast failed");
   return response.json();
+}
+
+
+// The last loaded weather data
+let shown = null;
+
+
+function fa(n, digits = 0) {
+  return Number(n).toLocaleString("fa-IR", { maximumFractionDigits: digits });
+}
+
+// Draw the big current weather card
+function render() {
+  const { place, data } = shown;
+  const cur = data.current;
+  const units = data.current_units;
+  const weather = describeWeather(cur.weather_code, cur.is_day === 1);
+
+  // Only a CSS class (day/night)
+  currentBox.className = `current ${cur.is_day === 1 ? "day" : "night"}`;
+
+  const details = el("div", "details");
+  details.append(
+    el("span", "", `دمای احساسی: ${fa(cur.apparent_temperature, 1)}${units.temperature_2m}`),
+    el("span", "", `رطوبت: ${fa(cur.relative_humidity_2m)}${units.relative_humidity_2m}`),
+    el("span", "", `باد: ${fa(cur.wind_speed_10m, 1)} ${units.wind_speed_10m}`)
+  );
+  currentBox.replaceChildren(
+    el("h2", "", [place.name, place.country].filter(Boolean).join("، ")),
+    el("div", "temp", `${fa(cur.temperature_2m, 1)}${units.temperature_2m}`),
+    el("div", "desc", weather.text),
+    el("div", "icon", weather.icon),
+    details
+  );
+  weatherBox.hidden = false;
 }
