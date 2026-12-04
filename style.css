@@ -78,3 +78,9 @@ button:disabled { opacity: .5; cursor: wait; }
 
 /* feels-like, humidity, wind */
 .current .details { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+/* Day mode */
+.current.day { background: linear-gradient(160deg, #9fd4f5, #f7e3a1); color: #12263a; }
+
+/* Night mode */
+.current.night { background: linear-gradient(160deg, #0d1b33, #3b3f78); color: #f2f4ff; }
