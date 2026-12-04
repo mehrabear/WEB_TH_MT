@@ -8,6 +8,7 @@ const messageBox = document.getElementById("message");
 const choicesBox = document.getElementById("choices");
 const weatherBox = document.getElementById("weather");
 const currentBox = document.getElementById("current");
+const forecastBox = document.getElementById("forecast");
 
 // Show a message(error/info)
 function showMessage(text, type = "info") {
@@ -153,6 +154,24 @@ function fa(n, digits = 0) {
   return Number(n).toLocaleString("fa-IR", { maximumFractionDigits: digits });
 }
 
+// Draw the 7 small cards
+function renderForecast(daily) {
+  forecastBox.replaceChildren(
+    ...daily.time.map((date, i) => {
+      const w = describeWeather(daily.weather_code[i], true);
+      const name = i === 0 ? "امروز" : new Date(date).toLocaleDateString("fa-IR", { weekday: "long" });
+      const card = el("div", "day-card");
+      card.append(
+        el("div", "name", name),
+        el("div", "icon", w.icon),
+        el("div", "", `${fa(daily.temperature_2m_max[i])}° / ${fa(daily.temperature_2m_min[i])}°`),
+        el("div", "rain", `بارش: ${fa(daily.precipitation_probability_max[i])}٪`)
+      );
+      return card;
+    })
+  );
+}
+
 // Draw the big current weather card
 function render() {
   const { place, data } = shown;
@@ -176,5 +195,6 @@ function render() {
     el("div", "icon", weather.icon),
     details
   );
+  renderForecast(data.daily);
   weatherBox.hidden = false;
 }

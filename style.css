@@ -84,3 +84,28 @@ button:disabled { opacity: .5; cursor: wait; }
 
 /* Night mode */
 .current.night { background: linear-gradient(160deg, #0d1b33, #3b3f78); color: #f2f4ff; }
+
+
+/* Seven column grid */
+.forecast { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+
+/* One daily card */
+.day-card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+  padding: 12px 6px; text-align: center; font-size: .92rem;
+}
+.day-card .name { font-weight: 600; }
+.day-card .icon { font-size: 2rem; line-height: 1.4; }
+.day-card .rain { color: var(--info-ink); }
+
+
+/* cards stack vertically no horizontal scrolling */
+@media (max-width: 600px) {
+  .forecast { grid-template-columns: 1fr; }
+  .day-card {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; text-align: right;
+  }
+  .current { grid-template-columns: 1fr; }
+  .current .icon { grid-row: auto; grid-column: auto; }
+}
