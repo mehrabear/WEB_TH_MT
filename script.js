@@ -36,8 +36,20 @@ async function findCities(name) {
   return data.results || []; 
 }
 
-function loadCity(place) {
-  showMessage(`پیدا شد: ${place.name}`, "info");
+// Load the weather of one city 
+async function loadCity(place) {
+  if (busy) return;
+  setBusy(true);
+  clearMessage();
+  choicesBox.hidden = true;
+  try {
+    const data = await fetchForecast(place);
+    showMessage(`${place.name}: ${data.current.temperature_2m}`, "info");
+  } catch (e) {
+    showMessage("دریافت وضعیت هوا ممکن نشد. اینترنت خود را بررسی کنید.", "error");
+  } finally {
+    setBusy(false);
+  }
 }
 
 
@@ -94,3 +106,37 @@ async function handleSearch(event) {
 }
 
 form.addEventListener("submit", handleSearch);
+
+
+// Map of weather codes 
+const WEATHER_CODES = [
+  { codes: [0], text: "صاف", icon: "☀️", night: "🌙" },
+  { codes: [1, 2], text: "کمی ابری", icon: "🌤️", night: "☁️" },
+  { codes: [3], text: "ابری", icon: "☁️" },
+  { codes: [45, 48], text: "مه", icon: "🌫️" },
+  { codes: [51, 53, 55, 56, 57], text: "نم نم باران", icon: "🌦️" },
+  { codes: [61, 63, 65, 66, 67], text: "باران", icon: "🌧️" },
+  { codes: [71, 73, 75, 77], text: "برف", icon: "❄️" },
+  { codes: [80, 81, 82], text: "رگبار باران", icon: "🌧️" },
+  { codes: [85, 86], text: "رگبار برف", icon: "🌨️" },
+  { codes: [95, 96, 99], text: "رعد و برق", icon: "⛈️" },
+];
+
+// Find the description and icon for a weather code
+function describeWeather(code, isDay) {
+  const entry = WEATHER_CODES.find((item) => item.codes.includes(code));
+  if (!entry) return { text: "نامشخص", icon: "❔" };
+  return { text: entry.text, icon: !isDay && entry.night ? entry.night : entry.icon };
+}
+
+// Get current weather and 7 days
+async function fetchForecast(place) {
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
+    "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+    "&timezone=auto&forecast_days=7";
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("forecast failed");
+  return response.json();
+}
