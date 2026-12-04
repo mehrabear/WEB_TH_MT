@@ -121,3 +121,10 @@ button:disabled { opacity: .5; cursor: wait; }
 button.ghost {
   background: transparent; color: var(--ink); border: 2px solid var(--line); padding: 6px 14px;
 }
+
+/* Row of recently viewed cities */
+.recents { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+.recents button {
+  background: transparent; color: var(--ink); border: 2px solid var(--line); padding: 6px 14px;
+}

@@ -10,7 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<script src="script.js"></script>
 <body>
     <main>
         <!-- Page header -->
@@ -24,6 +23,8 @@
         <input id="city" type="text" placeholder="مثلا آبدانان" autocomplete="off" aria-label="نام شهر">
         <button id="search-btn" type="submit">جستجو</button>
         </form>
+        <!-- Recently viewed cities -->
+        <div id="recents" class="recents" aria-label="شهرهای اخیر"></div>
         <!-- error messages-->
         <p id="message" role="status" hidden></p>
 
@@ -36,5 +37,6 @@
         <div id="forecast" class="forecast"></div>
         </section>
     </main>
+    <script src="script.js"></script>
 </body>
 </html>

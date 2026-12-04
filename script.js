@@ -10,6 +10,9 @@ const weatherBox = document.getElementById("weather");
 const currentBox = document.getElementById("current");
 const forecastBox = document.getElementById("forecast");
 const unitBtn = document.getElementById("unit-toggle");
+const recentsBox = document.getElementById("recents");
+
+const MAX_RECENTS = 5;
 const CACHE_MAX_AGE_MIN = 30;
 
 let unit = readStore("unit", "C");
@@ -64,6 +67,7 @@ async function loadCity(place) {
       shown = { place, data, note: "" };
     }
     render();
+    addRecent(place);
     } catch (e) {
     if (cached) {
       shown = {
@@ -191,7 +195,7 @@ function renderForecast(daily) {
   forecastBox.replaceChildren(
     ...daily.time.map((date, i) => {
       const w = describeWeather(daily.weather_code[i], true);
-      const name = i === 0 ? "امروز" : new Date(date).toLocaleDateString("fa-IR", { weekday: "long" });
+      const name = i === 0 ? "امروز" : new Date(date).toLocaleDateString("fa-IR", { weekday: "long" , timeZone: "UTC"});
       const card = el("div", "day-card");
       card.append(
         el("div", "name", name),
@@ -272,3 +276,33 @@ function toggleUnit() {
 
 unitBtn.addEventListener("click", toggleUnit);
 updateUnitButton();
+
+// Draw button recent city
+function renderRecents() {
+  const list = readStore("recents", []);
+  recentsBox.replaceChildren(
+    ...list.map((place) => {
+      const btn = el("button", "", place.name);
+      btn.type = "button";
+      btn.addEventListener("click", () => loadCity(place));
+      return btn;
+    })
+  );
+}
+
+// Put a city at the front of the recent list
+function addRecent(place) {
+  const key = cacheKey(place);
+  const list = readStore("recents", []).filter((p) => cacheKey(p) !== key);
+  list.unshift({
+    name: place.name,
+    admin1: place.admin1,
+    country: place.country,
+    latitude: place.latitude,
+    longitude: place.longitude,
+  });
+  writeStore("recents", list.slice(0, MAX_RECENTS));
+  renderRecents();
+}
+
+renderRecents();
