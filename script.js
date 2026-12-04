@@ -9,6 +9,7 @@ const choicesBox = document.getElementById("choices");
 const weatherBox = document.getElementById("weather");
 const currentBox = document.getElementById("current");
 const forecastBox = document.getElementById("forecast");
+const unitBtn = document.getElementById("unit-toggle");
 const CACHE_MAX_AGE_MIN = 30;
 
 let unit = readStore("unit", "C");
@@ -205,6 +206,7 @@ function renderForecast(daily) {
 
 // Draw the big current weather card
 function render() {
+  if (!shown) return;
   const { place, data } = shown;
   const cur = data.current;
   const units = data.current_units;
@@ -254,3 +256,19 @@ function writeStore(key, value) {
 function cacheKey(place) {
   return `wx:${Number(place.latitude).toFixed(2)},${Number(place.longitude).toFixed(2)}`;
 }
+
+// Write unit
+function updateUnitButton() {
+  unitBtn.textContent = unit === "C" ? "نمایش با فارنهایت" : "نمایش با سلسیوس";
+}
+
+// Switch between Celsius and Fahrenheit
+function toggleUnit() {
+  unit = unit === "C" ? "F" : "C";
+  writeStore("unit", unit);
+  updateUnitButton();
+  render();
+}
+
+unitBtn.addEventListener("click", toggleUnit);
+updateUnitButton();
